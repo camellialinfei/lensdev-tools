@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lensdev.tools/sitemap.xml
+Sitemap: https://camellialinfei.github.io/lensdev-tools/sitemap.xml
