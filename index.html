@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LensDev.tools — Free AI Token Cost, Camera Focal Length &amp; Video Aspect Ratio Calculators</title>
+  <meta name="description" content="Fast, private, browser-based calculators for AI LLM token pricing, camera focal length & depth of field, and creator video aspect ratio / bitrate planning." />
+  <meta property="og:title" content="LensDev.tools — Free Creator & Developer Calculators" />
+  <meta property="og:description" content="Estimate LLM API token costs, compare 35mm equivalent focal lengths & depth of field, and plan video bitrates locally in your browser." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "LensDev.tools",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark">LD</span>
+        <div>
+          <strong id="site-name">LensDev.tools</strong>
+          <span class="brand-sub">Free Creator &amp; Developer Utilities</span>
+        </div>
+      </a>
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="ai" role="tab">AI Token &amp; Cost</button>
+        <button class="tab-btn" data-tab="photo" role="tab">Camera Focal &amp; DoF</button>
+        <button class="tab-btn" data-tab="video" role="tab">Video Bitrate &amp; Ratio</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="main-col">
+      <!-- AdSense Top Banner Slot -->
+      <div id="ad-top-slot" class="ad-slot hidden"></div>
+
+      <!-- TAB 1: AI Token & Cost Calculator -->
+      <div id="tab-ai" class="panel active">
+        <div class="panel-head">
+          <h1>AI LLM Token Counter &amp; API Cost Calculator</h1>
+          <p>Paste any prompt or article to estimate token count and compare monthly API costs across major models. Runs 100% locally in your browser—nothing is uploaded.</p>
+        </div>
+
+        <div class="card">
+          <label for="ai-text">Paste Prompt / Input Text (Instant Client-Side Token Estimation)
+            <textarea id="ai-text" rows="5" placeholder="Paste your prompt, transcript, or code snippet here...">Write a concise 60-second YouTube Shorts script explaining how 0.5x, 1x, 2x, and 3x smartphone camera lenses change facial perspective and background compression.</textarea>
+          </label>
+          <div class="field-grid-3" style="margin-top: 12px;">
+            <label>Expected Output Tokens / Call
+              <input type="number" id="ai-out-tokens" value="600" min="0" step="50" />
+            </label>
+            <label>Requests Per Day
+              <input type="number" id="ai-req-day" value="100" min="1" step="10" />
+            </label>
+            <label>Prompt Cache Hit Rate (%)
+              <input type="number" id="ai-cache-pct" value="0" min="0" max="95" step="5" />
+            </label>
+          </div>
+          <div class="stat-strip">
+            <div><span>Characters</span><strong id="ai-chars">0</strong></div>
+            <div><span>Words</span><strong id="ai-words">0</strong></div>
+            <div><span>Est. Input Tokens</span><strong id="ai-in-tokens">0</strong></div>
+            <div><span>Monthly Total Tokens</span><strong id="ai-mo-tokens">0</strong></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 16px;">
+          <h3>Estimated API Cost Comparison (USD)</h3>
+          <div class="table-wrap">
+            <table id="ai-cost-table">
+              <thead>
+                <tr>
+                  <th>Model Tier</th>
+                  <th>Input / 1M</th>
+                  <th>Output / 1M</th>
+                  <th>Cost / 1,000 Calls</th>
+                  <th>Est. Monthly Cost</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <article class="card seo-article" style="margin-top: 16px;">
+          <h2>How LLM Tokenization Affects Your API Budget</h2>
+          <p>Large language models process text in sub-word chunks called tokens rather than raw characters. For standard English prose, 1,000 tokens equals roughly 750 words (about 4 characters per token), while CJK text and dense source code often consume 1.2 to 2.0 tokens per character or symbol.</p>
+          <p>Because output tokens typically cost 3x to 5x more than input tokens, keeping response schemas compact and enabling prompt caching on repeated system instructions can cut monthly API bills by 40% to 75%.</p>
+        </article>
+      </div>
+
+      <!-- TAB 2: Camera Focal Length & Depth of Field -->
+      <div id="tab-photo" class="panel">
+        <div class="panel-head">
+          <h1>Camera Focal Length, Crop Factor &amp; Depth of Field Calculator</h1>
+          <p>Convert any sensor format to 35mm full-frame equivalent focal length and calculate exact hyperfocal distance, near/far sharp limits, and background blur range.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="field-grid">
+              <label>Sensor Format
+                <select id="photo-sensor">
+                  <option value="1.0|0.030">Full Frame (35mm · 1.0x)</option>
+                  <option value="1.5|0.020">APS-C Sony/Nikon/Fuji (1.5x)</option>
+                  <option value="1.6|0.019">APS-C Canon (1.6x)</option>
+                  <option value="2.0|0.015">Micro Four Thirds (2.0x)</option>
+                  <option value="2.7|0.011">1-inch Sensor (2.7x)</option>
+                  <option value="3.5|0.0085">Smartphone Main 1/1.3" (~3.5x)</option>
+                </select>
+              </label>
+              <label>Actual Focal Length (mm)
+                <input type="number" id="photo-fl" value="50" min="2" max="1200" step="1" />
+              </label>
+              <label>Aperture (f-number)
+                <input type="number" id="photo-f" value="1.8" min="0.95" max="32" step="0.1" />
+              </label>
+              <label>Subject Distance (meters)
+                <input type="number" id="photo-dist" value="2.5" min="0.1" max="500" step="0.1" />
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="kpi-primary">
+              <span>Total Depth of Field (Sharp Zone)</span>
+              <strong id="out-dof">0.29 m</strong>
+              <small id="out-eq-fl">35mm Equivalent: 50mm · f/1.8</small>
+            </div>
+            <div class="kpi-list">
+              <div><span>Near Sharp Limit</span><strong id="out-near">2.36 m</strong></div>
+              <div><span>Far Sharp Limit</span><strong id="out-far">2.65 m</strong></div>
+              <div><span>Hyperfocal Distance</span><strong id="out-hyper">46.35 m</strong></div>
+              <div><span>Horizontal Field of View</span><strong id="out-fov">39.6&deg;</strong></div>
+              <div><span>Recommended Use</span><strong id="out-use">Natural Portrait / Street</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <article class="card seo-article" style="margin-top: 16px;">
+          <h2>Why Equivalent Focal Length Matters for Portraits &amp; Travel</h2>
+          <p>Crop factor multiplies both focal length and effective depth-of-field aperture. A 50mm f/1.8 lens on an APS-C (1.5x) body frames like a 75mm portrait lens with background blur similar to f/2.7 on full frame. On smartphones, switching from 1x (24mm eq.) to 2x or 3x (48–77mm eq.) avoids wide-angle facial distortion and produces much cleaner subject separation.</p>
+        </article>
+      </div>
+
+      <!-- TAB 3: Video Aspect Ratio & Bitrate Planner -->
+      <div id="tab-video" class="panel">
+        <div class="panel-head">
+          <h1>Video Resolution, Aspect Ratio &amp; File Size Estimator</h1>
+          <p>Plan export bitrates and final MP4 file sizes for YouTube 4K, YouTube Shorts (9:16), Reels, and web streaming before rendering.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="field-grid">
+              <label>Preset Platform
+                <select id="vid-preset">
+                  <option value="1080|1920|12|30">YouTube Shorts / Reels (1080x1920 · 30fps)</option>
+                  <option value="1920|1080|16|30">YouTube 1080p Standard (1920x1080 · 30fps)</option>
+                  <option value="3840|2160|45|30">YouTube 4K UHD (3840x2160 · 30fps)</option>
+                  <option value="3840|2160|65|60">YouTube 4K 60fps (3840x2160 · 60fps)</option>
+                  <option value="1080|1350|10|30">Instagram / Portrait Feed (1080x1350 · 4:5)</option>
+                </select>
+              </label>
+              <label>Duration (seconds)
+                <input type="number" id="vid-sec" value="90" min="1" max="36000" step="5" />
+              </label>
+              <label>Video Bitrate (Mbps)
+                <input type="number" id="vid-vbr" value="12" min="0.5" max="200" step="0.5" />
+              </label>
+              <label>Audio Bitrate (kbps)
+                <input type="number" id="vid-abr" value="192" min="64" max="512" step="32" />
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="kpi-primary">
+              <span>Estimated Export File Size</span>
+              <strong id="out-vid-size">137.16 MB</strong>
+              <small id="out-vid-ratio">Aspect Ratio: 9:16 (1080 × 1920)</small>
+            </div>
+            <div class="kpi-list">
+              <div><span>Video Stream Size</span><strong id="out-vstream">135.00 MB</strong></div>
+              <div><span>Audio Stream Size</span><strong id="out-astream">2.16 MB</strong></div>
+              <div><span>Upload Time (50 Mbps Up)</span><strong id="out-upload">22 sec</strong></div>
+              <div><span>Target Loudness (YouTube)</span><strong>-14 LUFS</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AdSense Bottom Slot -->
+      <div id="ad-bottom-slot" class="ad-slot hidden" style="margin-top: 16px;"></div>
+    </section>
+
+    <aside class="side-col">
+      <div class="card">
+        <h3>Why Use LensDev.tools?</h3>
+        <ul class="clean-list">
+          <li><strong>100% Client-Side:</strong> All text, numbers, and settings stay inside your browser.</li>
+          <li><strong>Zero Sign-Up:</strong> No accounts, no paywalls, instant load on desktop and mobile.</li>
+          <li><strong>Built for Creators &amp; Devs:</strong> Practical formulas calibrated for modern workflows.</li>
+        </ul>
+      </div>
+
+      <!-- AdSense Sidebar Slot -->
+      <div id="ad-side-slot" class="ad-slot hidden"></div>
+
+      <div class="card">
+        <h4>Quick Reference Benchmarks</h4>
+        <div class="kpi-list">
+          <div><span>English Token Ratio</span><strong>~4 chars / tok</strong></div>
+          <div><span>YouTube Audio Target</span><strong>-14 LUFS</strong></div>
+          <div><span>Portrait Sweet Spot</span><strong>50–85mm eq.</strong></div>
+          <div><span>Shorts Safe Ratio</span><strong>9:16 (1080×1920)</strong></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> LensDev.tools — Free Browser-Based Calculators</span>
+      <div class="footer-links">
+        <a href="./about.html">About</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
