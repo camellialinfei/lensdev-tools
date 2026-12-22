@@ -26,8 +26,7 @@ window.SITE_CONFIG = {
       bestFor: "Faceless YouTube, Shorts & Multilingual Dubbing",
       priceNote: "Free tier · Starter from $5/mo",
       cta: "Try ElevenLabs →",
-      // TODO: Replace with your ElevenLabs PartnerStack / Affiliate URL
-      url: "https://elevenlabs.io/",
+      url: "https://try.elevenlabs.io/xzzg6pihqjon",
     },
     {
       id: "descript",
