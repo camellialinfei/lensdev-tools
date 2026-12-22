@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LensDev.tools — Free AI Token Cost, Camera Focal Length &amp; Video Aspect Ratio Calculators</title>
-  <meta name="description" content="Fast, private, browser-based calculators for AI LLM token pricing, camera focal length & depth of field, and creator video aspect ratio / bitrate planning." />
-  <meta property="og:title" content="LensDev.tools — Free Creator & Developer Calculators" />
-  <meta property="og:description" content="Estimate LLM API token costs, compare 35mm equivalent focal lengths & depth of field, and plan video bitrates locally in your browser." />
+  <title>LensDev.tools — Free AI Token, SRT Subtitle, YouTube RPM &amp; Camera Calculators</title>
+  <meta name="description" content="Fast, private, browser-based calculators for AI LLM token pricing, SRT subtitle pacing & cleanup, YouTube RPM revenue planning, camera focal length, and video bitrates." />
+  <link rel="canonical" href="https://camellialinfei.github.io/lensdev-tools/" />
+  <meta property="og:title" content="LensDev.tools — Free Creator &amp; Developer Calculators" />
+  <meta property="og:description" content="Estimate LLM API costs, clean SRT subtitles, forecast YouTube RPM income, and plan camera optics &amp; video bitrates locally in your browser." />
+  <meta property="og:url" content="https://camellialinfei.github.io/lensdev-tools/" />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="./styles.css" />
   <script type="application/ld+json">
@@ -14,6 +16,7 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "LensDev.tools",
+    "url": "https://camellialinfei.github.io/lensdev-tools/",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "All",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -32,8 +35,11 @@
       </a>
       <nav class="tabs" role="tablist">
         <button class="tab-btn active" data-tab="ai" role="tab">AI Token &amp; Cost</button>
+        <button class="tab-btn" data-tab="srt" role="tab">SRT Subtitle Checker</button>
+        <button class="tab-btn" data-tab="rpm" role="tab">YouTube RPM Planner</button>
         <button class="tab-btn" data-tab="photo" role="tab">Camera Focal &amp; DoF</button>
-        <button class="tab-btn" data-tab="video" role="tab">Video Bitrate &amp; Ratio</button>
+        <button class="tab-btn" data-tab="video" role="tab">Video Bitrate</button>
+        <a href="./best-ai-creator-stack.html" class="nav-link-pill">2026 Creator Stack ↗</a>
       </nav>
     </div>
   </header>
@@ -91,11 +97,129 @@
           </div>
         </div>
 
+        <div class="card" style="margin-top: 16px;">
+          <h3>Recommended Developer &amp; AI Infrastructure</h3>
+          <div id="aff-slot-ai" class="aff-grid"></div>
+        </div>
+
         <article class="card seo-article" style="margin-top: 16px;">
           <h2>How LLM Tokenization Affects Your API Budget</h2>
           <p>Large language models process text in sub-word chunks called tokens rather than raw characters. For standard English prose, 1,000 tokens equals roughly 750 words (about 4 characters per token), while CJK text and dense source code often consume 1.2 to 2.0 tokens per character or symbol.</p>
           <p>Because output tokens typically cost 3x to 5x more than input tokens, keeping response schemas compact and enabling prompt caching on repeated system instructions can cut monthly API bills by 40% to 75%.</p>
         </article>
+      </div>
+
+      <!-- TAB 4 (Positioned #2): SRT Subtitle Cleaner & Pacing Checker -->
+      <div id="tab-srt" class="panel">
+        <div class="panel-head">
+          <h1>SRT Subtitle Cleaner &amp; Reading Speed (CPS) Checker</h1>
+          <p>Audit YouTube, Shorts, or Reels subtitles for reading speed (characters per second), strip extra line breaks, and export clean plain-text transcripts locally in your browser.</p>
+        </div>
+
+        <div class="card">
+          <label for="srt-input">Paste SRT Subtitle Content
+            <textarea id="srt-input" rows="7" placeholder="Paste your .srt content here...">1
+00:00:00,000 --> 00:00:02,400
+Most automated shorts die in three seconds.
+
+2
+00:00:02,450 --> 00:00:05,800
+Platforms immediately throttle frozen slides with giant walls of text.
+
+3
+00:00:05,850 --> 00:00:08,900
+Keep captions punchy under 18 characters per second for clean retention.</textarea>
+          </label>
+          <div class="field-grid-3" style="margin-top: 12px;">
+            <label>Max Comfortable Speed (CPS)
+              <input type="number" id="srt-max-cps" value="18" min="8" max="35" step="1" />
+            </label>
+            <label>Max Characters / Cue
+              <input type="number" id="srt-max-chars" value="42" min="15" max="120" step="2" />
+            </label>
+            <label>Output Mode
+              <select id="srt-mode">
+                <option value="clean_srt">Cleaned SRT (Re-indexed)</option>
+                <option value="plain_text">Plain Script (No Timestamps)</option>
+              </select>
+            </label>
+          </div>
+          <div class="stat-strip">
+            <div><span>Total Cues</span><strong id="srt-cues">0</strong></div>
+            <div><span>Total Duration</span><strong id="srt-dur">0s</strong></div>
+            <div><span>Avg Speed (CPS)</span><strong id="srt-avg-cps">0</strong></div>
+            <div><span>Too-Fast / Long Cues</span><strong id="srt-flags">0</strong></div>
+          </div>
+          <div class="action-row">
+            <button type="button" id="srt-copy-btn" class="btn-primary">Copy Cleaned Output</button>
+            <button type="button" id="srt-dl-btn" class="btn-secondary">Download File</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 16px;">
+          <h3>Cleaned Output Preview</h3>
+          <textarea id="srt-output" rows="6" readonly></textarea>
+        </div>
+
+        <div class="card" style="margin-top: 16px;">
+          <h3>Tools to Automate Captions &amp; Voiceovers</h3>
+          <div id="aff-slot-srt" class="aff-grid"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5 (Positioned #3): YouTube & Shorts RPM Revenue Estimator -->
+      <div id="tab-rpm" class="panel">
+        <div class="panel-head">
+          <h1>YouTube Long-Form &amp; Shorts RPM Revenue Estimator</h1>
+          <p>Compare pure AdSense revenue against adding a \$29 digital product or recurring software affiliate link to your video descriptions.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="field-grid">
+              <label>Primary Niche (Typical Tier-1 RPM)
+                <select id="rpm-niche">
+                  <option value="14.5|0.09">AI Coding / SaaS / DevTools ($14.50 long / $0.09 Shorts)</option>
+                  <option value="18.0|0.10">Personal Finance &amp; Business ($18.00 long / $0.10 Shorts)</option>
+                  <option value="8.5|0.07">Tech Reviews &amp; Tutorials ($8.50 long / $0.07 Shorts)</option>
+                  <option value="4.5|0.05">History / Documentary / Stories ($4.50 long / $0.05 Shorts)</option>
+                  <option value="2.5|0.04">General Entertainment / Clips ($2.50 long / $0.04 Shorts)</option>
+                </select>
+              </label>
+              <label>Monthly Long-Form Views
+                <input type="number" id="rpm-long-views" value="50000" min="0" step="5000" />
+              </label>
+              <label>Monthly Shorts Views
+                <input type="number" id="rpm-short-views" value="250000" min="0" step="10000" />
+              </label>
+              <label>Digital Product / Affiliate Conversion Rate (%)
+                <input type="number" id="rpm-conv" value="0.25" min="0" max="10" step="0.05" />
+              </label>
+              <label>Avg Commission or Product Price (USD)
+                <input type="number" id="rpm-aov" value="29" min="1" max="500" step="1" />
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="kpi-primary">
+              <span>Estimated Combined Monthly Income</span>
+              <strong id="out-rpm-total">$0</strong>
+              <small id="out-rpm-lift">Digital products + affiliates add +0% over AdSense alone</small>
+            </div>
+            <div class="kpi-list">
+              <div><span>Long-Form AdSense</span><strong id="out-rpm-long">$0</strong></div>
+              <div><span>Shorts AdSense</span><strong id="out-rpm-short">$0</strong></div>
+              <div><span>Est. Digital / Affiliate Sales</span><strong id="out-rpm-sales">0 orders</strong></div>
+              <div><span>Digital / Affiliate Revenue</span><strong id="out-rpm-extra">$0</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 16px;">
+          <h3>Recommended Creator Monetization Stack</h3>
+          <div id="aff-slot-rpm" class="aff-grid"></div>
+        </div>
       </div>
 
       <!-- TAB 2: Camera Focal Length & Depth of Field -->
@@ -201,15 +325,22 @@
 
       <!-- AdSense Bottom Slot -->
       <div id="ad-bottom-slot" class="ad-slot hidden" style="margin-top: 16px;"></div>
+
+      <div class="disclosure-bar">
+        <strong>Affiliate Disclosure:</strong> Some outbound software links on LensDev.tools are affiliate links. If you subscribe to a recommended tool, we may earn a commission at no extra cost to you. All browser calculators remain 100% free and client-side.
+      </div>
     </section>
 
     <aside class="side-col">
+      <!-- Featured Own Flagship Product -->
+      <div id="sidebar-gumroad-slot" class="card promo-card"></div>
+
       <div class="card">
         <h3>Why Use LensDev.tools?</h3>
         <ul class="clean-list">
-          <li><strong>100% Client-Side:</strong> All text, numbers, and settings stay inside your browser.</li>
-          <li><strong>Zero Sign-Up:</strong> No accounts, no paywalls, instant load on desktop and mobile.</li>
-          <li><strong>Built for Creators &amp; Devs:</strong> Practical formulas calibrated for modern workflows.</li>
+          <li><strong>100% Client-Side:</strong> All text, subtitles, and numbers stay inside your browser.</li>
+          <li><strong>Zero Sign-Up:</strong> Instant load on desktop and mobile with zero paywalls.</li>
+          <li><strong>Creator-Calibrated:</strong> Built from real YouTube, Shorts, and Python production workflows.</li>
         </ul>
       </div>
 
@@ -220,9 +351,12 @@
         <h4>Quick Reference Benchmarks</h4>
         <div class="kpi-list">
           <div><span>English Token Ratio</span><strong>~4 chars / tok</strong></div>
+          <div><span>Ideal Subtitle Speed</span><strong>14–18 CPS</strong></div>
           <div><span>YouTube Audio Target</span><strong>-14 LUFS</strong></div>
-          <div><span>Portrait Sweet Spot</span><strong>50–85mm eq.</strong></div>
           <div><span>Shorts Safe Ratio</span><strong>9:16 (1080×1920)</strong></div>
+        </div>
+        <div style="margin-top: 12px;">
+          <a href="./best-ai-creator-stack.html" class="btn-secondary" style="width: 100%; text-align: center;">Compare 2026 AI Creator Stack →</a>
         </div>
       </div>
     </aside>
@@ -232,6 +366,7 @@
     <div class="container footer-inner">
       <span>&copy; <span id="year"></span> LensDev.tools — Free Browser-Based Calculators</span>
       <div class="footer-links">
+        <a href="./best-ai-creator-stack.html">2026 Creator Stack</a>
         <a href="./about.html">About</a>
         <a href="./privacy.html">Privacy Policy</a>
       </div>
