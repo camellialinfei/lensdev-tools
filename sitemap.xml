@@ -1,26 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://camellialinfei.github.io/lensdev-tools/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://lensdev-tools.pages.dev/</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://camellialinfei.github.io/lensdev-tools/best-ai-creator-stack.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://lensdev-tools.pages.dev/best-ai-creator-stack.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://camellialinfei.github.io/lensdev-tools/about.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://lensdev-tools.pages.dev/best-trading-hardware-stack.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://lensdev-tools.pages.dev/disclosure.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://camellialinfei.github.io/lensdev-tools/privacy.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://lensdev-tools.pages.dev/about.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://lensdev-tools.pages.dev/privacy.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

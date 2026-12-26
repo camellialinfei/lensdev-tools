@@ -11,18 +11,38 @@
     { name: "Claude Sonnet Coding Tier", inRate: 3.00, outRate: 15.00 },
   ];
 
-  // Tab switch
+  // Tab switch with URL hash deep-link support (#ai, #trade, #srt, #rpm, #photo, #video)
+  const VALID_TABS = new Set(["ai", "trade", "srt", "rpm", "photo", "video"]);
+
+  function activateTab(tabName, updateHash = false) {
+    const safeTab = VALID_TABS.has(tabName) ? tabName : "ai";
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.tab === safeTab);
+    });
+    document.querySelectorAll(".panel").forEach((p) => {
+      p.classList.toggle("active", p.id === `tab-${safeTab}`);
+    });
+    if (updateHash && window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", `#${safeTab}`);
+    }
+  }
+
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-      btn.classList.add("active");
-      const target = $(`tab-${btn.dataset.tab}`);
-      if (target) target.classList.add("active");
+      activateTab(btn.dataset.tab, true);
     });
   });
 
+  window.addEventListener("hashchange", () => {
+    const h = (window.location.hash || "").replace(/^#/, "").trim();
+    if (VALID_TABS.has(h)) activateTab(h, false);
+  });
+
   // Render Affiliate Cards & Featured Product from config.js
+  function resolveUrl(item) {
+    return window.resolveAffiliateUrl ? window.resolveAffiliateUrl(item) : (item && item.url) || "#";
+  }
+
   function renderAffiliates(containerId, categories) {
     const el = $(containerId);
     if (!el || !Array.isArray(CFG.affiliates)) return;
@@ -37,7 +57,7 @@
           <p class="aff-desc" style="margin-top: 6px;">${a.tagline}</p>
           <div class="aff-meta" style="margin-top: 6px;">${a.priceNote}</div>
         </div>
-        <a class="btn-secondary" href="${a.url}" target="_blank" rel="noopener noreferrer sponsored">${a.cta}</a>
+        <a class="btn-secondary" href="${resolveUrl(a)}" target="_blank" rel="noopener noreferrer sponsored">${a.cta}</a>
       </div>
     `).join("");
   }
@@ -103,6 +123,141 @@
 
   ["ai-text", "ai-out-tokens", "ai-req-day", "ai-cache-pct"].forEach((id) => {
     if ($(id)) $(id).addEventListener("input", calcAi);
+  });
+
+  // 1b. Trade Position Sizing, Risk-Reward & Funding Rate Calculator
+  function setTradeInvalid(msg) {
+    const alertEl = $("trade-alert");
+    if (alertEl) {
+      alertEl.textContent = msg;
+      alertEl.className = "alert-warn danger";
+    }
+    $("out-trade-notional").textContent = "—";
+    $("out-trade-risk-summary").textContent = "Fix input values to compute valid position size";
+    $("out-trade-max-loss").textContent = "—";
+    $("out-trade-qty").textContent = "—";
+    $("out-trade-margin").textContent = "—";
+    $("out-trade-stop-pct").textContent = "—";
+    $("out-trade-rr").textContent = "—";
+    $("out-trade-be").textContent = "—";
+    $("out-trade-funding-cost").textContent = "—";
+  }
+
+  function formatPriceQty(val) {
+    if (!Number.isFinite(val)) return "0";
+    if (val >= 100) return val.toLocaleString(undefined, { maximumFractionDigits: 2 });
+    if (val >= 1) return val.toLocaleString(undefined, { maximumFractionDigits: 4 });
+    return val.toLocaleString(undefined, { maximumFractionDigits: 6 });
+  }
+
+  function calcTrade() {
+    if (!$("trade-equity")) return;
+    const equity = parseFloat($("trade-equity").value);
+    const riskPct = parseFloat($("trade-risk-pct").value);
+    const side = $("trade-side").value === "short" ? "short" : "long";
+    const lev = parseFloat($("trade-lev").value);
+    const entry = parseFloat($("trade-entry").value);
+    const stop = parseFloat($("trade-stop").value);
+    const target = parseFloat($("trade-target").value);
+    const fundingPct8h = parseFloat($("trade-funding").value);
+    const holdDays = parseFloat($("trade-days").value);
+    const alertEl = $("trade-alert");
+
+    if (!Number.isFinite(equity) || equity <= 0 || !Number.isFinite(riskPct) || riskPct <= 0) {
+      return setTradeInvalid("Account equity and risk % must both be positive numbers.");
+    }
+    if (!Number.isFinite(entry) || entry <= 0 || !Number.isFinite(stop) || stop <= 0) {
+      return setTradeInvalid("Entry price and stop-loss price must both be positive numbers.");
+    }
+    if (!Number.isFinite(lev) || lev < 1) {
+      return setTradeInvalid("Leverage must be 1x or higher.");
+    }
+    if (side === "long" && stop >= entry) {
+      return setTradeInvalid("Invalid Long setup: stop-loss must be below entry price.");
+    }
+    if (side === "short" && stop <= entry) {
+      return setTradeInvalid("Invalid Short setup: stop-loss must be above entry price.");
+    }
+
+    const stopDist = Math.abs(entry - stop);
+    const stopPct = stopDist / entry;
+    const maxLoss = equity * (riskPct / 100);
+    const qty = maxLoss / stopDist;
+    const notional = qty * entry;
+    const margin = notional / lev;
+
+    // R:R and break-even win rate (optional valid target direction check)
+    let rrText = "—";
+    let beText = "—";
+    let warnMsgs = [];
+    const targetValid =
+      Number.isFinite(target) &&
+      target > 0 &&
+      ((side === "long" && target > entry) || (side === "short" && target < entry));
+    if (targetValid) {
+      const rewardDist = Math.abs(target - entry);
+      const rr = rewardDist / stopDist;
+      const beWinRate = (1 / (1 + rr)) * 100;
+      rrText = `1 : ${rr.toFixed(2)}`;
+      beText = `${beWinRate.toFixed(1)}%`;
+    } else if (Number.isFinite(target) && target > 0) {
+      warnMsgs.push(
+        side === "long"
+          ? "Take-profit is not above entry price for a Long trade."
+          : "Take-profit is not below entry price for a Short trade."
+      );
+    }
+
+    // Funding rate estimate: positive funding means longs pay shorts; negative means shorts pay longs.
+    const safeFunding = Number.isFinite(fundingPct8h) ? fundingPct8h / 100 : 0;
+    const safeDays = Number.isFinite(holdDays) && holdDays > 0 ? holdDays : 0;
+    const intervals = safeDays * 3;
+    const signedFunding = notional * safeFunding * intervals * (side === "long" ? 1 : -1);
+    const fundingText =
+      safeDays === 0
+        ? "$0.00 (0 intervals)"
+        : signedFunding >= 0
+          ? `-$${signedFunding.toFixed(2)} paid (${intervals.toFixed(1)}×8h)`
+          : `+$${Math.abs(signedFunding).toFixed(2)} earned (${intervals.toFixed(1)}×8h)`;
+
+    if (margin > equity) {
+      warnMsgs.push("Required margin exceeds account equity — increase stop distance or reduce risk %.");
+    }
+    if (lev >= 20) {
+      warnMsgs.push("High leverage warning (≥20x): liquidation buffer can sit dangerously close to your stop-loss.");
+    } else if (lev > 1 && stopPct >= 0.85 / lev) {
+      warnMsgs.push("Caution: stop-loss distance approaches rough cross-isolated liquidation threshold at this leverage.");
+    }
+    if (riskPct > 3) {
+      warnMsgs.push("Elevated risk per trade (>3%). A 5-trade losing streak would draw down >14% of equity.");
+    }
+
+    if (alertEl) {
+      if (warnMsgs.length) {
+        alertEl.textContent = warnMsgs.join(" ");
+        alertEl.className = margin > equity ? "alert-warn danger" : "alert-warn";
+      } else {
+        alertEl.textContent = "";
+        alertEl.className = "alert-warn hidden";
+      }
+    }
+
+    $("out-trade-notional").textContent = `$${notional.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+    $("out-trade-risk-summary").textContent = `Max loss at stop-loss: $${maxLoss.toLocaleString(undefined, { maximumFractionDigits: 2 })} (${riskPct.toFixed(2)}% of equity)`;
+    $("out-trade-max-loss").textContent = `$${maxLoss.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+    $("out-trade-qty").textContent = formatPriceQty(qty);
+    $("out-trade-margin").textContent = `$${margin.toLocaleString(undefined, { maximumFractionDigits: 2 })} (${lev}x)`;
+    $("out-trade-stop-pct").textContent = `${(stopPct * 100).toFixed(2)}%`;
+    $("out-trade-rr").textContent = rrText;
+    $("out-trade-be").textContent = beText;
+    $("out-trade-funding-cost").textContent = fundingText;
+  }
+
+  ["trade-equity", "trade-risk-pct", "trade-side", "trade-lev", "trade-entry", "trade-stop", "trade-target", "trade-funding", "trade-days"].forEach((id) => {
+    if ($(id)) {
+      $(id).addEventListener("input", calcTrade);
+      $(id).addEventListener("change", calcTrade);
+    }
   });
 
   // 2. SRT Subtitle Cleaner & Pacing Checker
@@ -300,11 +455,18 @@
   if ($("year")) $("year").textContent = String(new Date().getFullYear());
   renderSidebarProduct();
   renderAffiliates("aff-slot-ai", ["dev", "productivity", "voice"]);
+  renderAffiliates("aff-slot-trade", ["trading", "hardware"]);
   renderAffiliates("aff-slot-srt", ["voice", "video"]);
   renderAffiliates("aff-slot-rpm", ["voice", "video", "productivity"]);
   calcAi();
+  calcTrade();
   calcSrt();
   calcRpm();
   calcPhoto();
   calcVideo();
+
+  const initialHash = (window.location.hash || "").replace(/^#/, "").trim();
+  if (VALID_TABS.has(initialHash)) {
+    activateTab(initialHash, false);
+  }
 })();

@@ -1,0 +1,16 @@
+# Cloudflare Pages native 302 affiliate routing rules.
+# After an affiliate program approves your account, replace the target URL on the
+# matching line below (and optionally update config.js status/url) and push to deploy.
+# Every card & comparison table on Cloudflare Pages routes automatically via /go/<slug>.
+
+/go/elevenlabs   https://try.elevenlabs.io/xzzg6pihqjon  302
+/go/tradingview  https://www.tradingview.com/            302
+/go/ledger       https://shop.ledger.com/                302
+/go/trezor       https://trezor.io/                      302
+/go/heygen       https://www.heygen.com/                 302
+/go/runway       https://runwayml.com/                   302
+/go/descript     https://www.descript.com/               302
+/go/notion       https://www.notion.so/                  302
+/go/digitalocean https://www.digitalocean.com/           302
+/go/namecheap    https://www.namecheap.com/              302
+/go/kling        https://klingai.com/                    302

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LensDev.tools — Free AI Token, SRT Subtitle, YouTube RPM &amp; Camera Calculators</title>
-  <meta name="description" content="Fast, private, browser-based calculators for AI LLM token pricing, SRT subtitle pacing & cleanup, YouTube RPM revenue planning, camera focal length, and video bitrates." />
-  <link rel="canonical" href="https://camellialinfei.github.io/lensdev-tools/" />
-  <meta property="og:title" content="LensDev.tools — Free Creator &amp; Developer Calculators" />
-  <meta property="og:description" content="Estimate LLM API costs, clean SRT subtitles, forecast YouTube RPM income, and plan camera optics &amp; video bitrates locally in your browser." />
-  <meta property="og:url" content="https://camellialinfei.github.io/lensdev-tools/" />
+  <title>LensDev.tools — Free AI Token, Trade Risk, SRT Subtitle, YouTube RPM &amp; Camera Calculators</title>
+  <meta name="description" content="Fast, private, browser-based calculators for AI LLM token pricing, trade position sizing &amp; risk-reward, SRT subtitle pacing, YouTube RPM revenue planning, camera focal length, and video bitrates." />
+  <link rel="canonical" href="https://lensdev-tools.pages.dev/" />
+  <meta property="og:title" content="LensDev.tools — Free Creator, Developer &amp; Trader Calculators" />
+  <meta property="og:description" content="Estimate LLM API costs, size trading positions with funding-rate estimates, clean SRT subtitles, forecast YouTube RPM income, and plan camera optics &amp; video bitrates locally in your browser." />
+  <meta property="og:url" content="https://lensdev-tools.pages.dev/" />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="./styles.css" />
   <script type="application/ld+json">
@@ -16,7 +16,7 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "LensDev.tools",
-    "url": "https://camellialinfei.github.io/lensdev-tools/",
+    "url": "https://lensdev-tools.pages.dev/",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "All",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -30,16 +30,20 @@
         <span class="brand-mark">LD</span>
         <div>
           <strong id="site-name">LensDev.tools</strong>
-          <span class="brand-sub">Free Creator &amp; Developer Utilities</span>
+          <span class="brand-sub">Free Creator, Dev &amp; Trader Utilities</span>
         </div>
       </a>
       <nav class="tabs" role="tablist">
         <button class="tab-btn active" data-tab="ai" role="tab">AI Token &amp; Cost</button>
+        <button class="tab-btn" data-tab="trade" role="tab">Trade Risk &amp; Position</button>
         <button class="tab-btn" data-tab="srt" role="tab">SRT Subtitle Checker</button>
         <button class="tab-btn" data-tab="rpm" role="tab">YouTube RPM Planner</button>
         <button class="tab-btn" data-tab="photo" role="tab">Camera Focal &amp; DoF</button>
         <button class="tab-btn" data-tab="video" role="tab">Video Bitrate</button>
-        <a href="./best-ai-creator-stack.html" class="nav-link-pill">2026 Creator Stack ↗</a>
+        <span class="nav-links-group">
+          <a href="./best-ai-creator-stack.html" class="nav-link-pill">2026 Creator Stack ↗</a>
+          <a href="./best-trading-hardware-stack.html" class="nav-link-pill">Trading &amp; Security Stack ↗</a>
+        </span>
       </nav>
     </div>
   </header>
@@ -106,6 +110,86 @@
           <h2>How LLM Tokenization Affects Your API Budget</h2>
           <p>Large language models process text in sub-word chunks called tokens rather than raw characters. For standard English prose, 1,000 tokens equals roughly 750 words (about 4 characters per token), while CJK text and dense source code often consume 1.2 to 2.0 tokens per character or symbol.</p>
           <p>Because output tokens typically cost 3x to 5x more than input tokens, keeping response schemas compact and enabling prompt caching on repeated system instructions can cut monthly API bills by 40% to 75%.</p>
+        </article>
+      </div>
+
+      <!-- TAB: Trade Risk & Position Size Calculator -->
+      <div id="tab-trade" class="panel">
+        <div class="panel-head">
+          <h1>Trade Position Sizing, Risk-Reward &amp; Funding Rate Calculator</h1>
+          <p>Calculate exact notional size, coin/contract quantity, required margin, break-even win rate, and estimated perpetual funding cost before entering any trade. Runs 100% locally in your browser.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="field-grid">
+              <label>Account Equity (USD)
+                <input type="number" id="trade-equity" value="10000" min="10" step="100" />
+              </label>
+              <label>Risk Per Trade (%)
+                <input type="number" id="trade-risk-pct" value="1.0" min="0.05" max="20" step="0.1" />
+              </label>
+              <label>Direction
+                <select id="trade-side">
+                  <option value="long">Long (Buy Low → Sell High)</option>
+                  <option value="short">Short (Sell High → Buy Low)</option>
+                </select>
+              </label>
+              <label>Leverage (x)
+                <input type="number" id="trade-lev" value="5" min="1" max="125" step="1" />
+              </label>
+              <label>Entry Price (USD)
+                <input type="number" id="trade-entry" value="95000" min="0.000001" step="any" />
+              </label>
+              <label>Stop-Loss Price (USD)
+                <input type="number" id="trade-stop" value="93100" min="0.000001" step="any" />
+              </label>
+              <label>Take-Profit Price (USD)
+                <input type="number" id="trade-target" value="100700" min="0.000001" step="any" />
+              </label>
+              <label>Est. 8h Funding Rate (%)
+                <input type="number" id="trade-funding" value="0.01" min="-5" max="5" step="0.005" />
+              </label>
+              <label>Planned Hold Duration (Days)
+                <input type="number" id="trade-days" value="3" min="0" max="365" step="0.5" />
+              </label>
+            </div>
+            <div id="trade-alert" class="alert-warn hidden"></div>
+          </div>
+
+          <div class="card">
+            <div class="kpi-primary">
+              <span>Recommended Notional Position</span>
+              <strong id="out-trade-notional">$0</strong>
+              <small id="out-trade-risk-summary">Max loss at stop-loss: $0 (1.0% of equity)</small>
+            </div>
+            <div class="kpi-list">
+              <div><span>Max Loss Budget (USD)</span><strong id="out-trade-max-loss">$0</strong></div>
+              <div><span>Quantity (Units / Coins)</span><strong id="out-trade-qty">0</strong></div>
+              <div><span>Required Initial Margin</span><strong id="out-trade-margin">$0</strong></div>
+              <div><span>Stop-Loss Distance (%)</span><strong id="out-trade-stop-pct">0%</strong></div>
+              <div><span>Risk : Reward Ratio</span><strong id="out-trade-rr">—</strong></div>
+              <div><span>Break-Even Win Rate</span><strong id="out-trade-be">—</strong></div>
+              <div><span>Est. Funding Cost (Hold Period)</span><strong id="out-trade-funding-cost">$0</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 16px;">
+          <h3>Recommended Charting &amp; Self-Custody Security Stack</h3>
+          <div id="aff-slot-trade" class="aff-grid"></div>
+          <div style="margin-top: 12px;">
+            <a href="./best-trading-hardware-stack.html" class="btn-secondary">Read Full TradingView &amp; Ledger vs Trezor Guide →</a>
+          </div>
+        </div>
+
+        <article class="card seo-article" style="margin-top: 16px;">
+          <h2>Why Fixed Fractional Sizing Beats Arbitrary Leverage</h2>
+          <p>Most trading drawdowns happen because position size is chosen from conviction or round dollar amounts instead of invalidation distance. When you fix your maximum loss at a small fraction of equity (typically 0.5% to 2.0%), a wider stop-loss automatically shrinks your position size while a tighter stop-loss increases it—keeping every loss structurally identical.</p>
+          <p>Remember that leverage changes your required initial margin, not your dollar risk at the stop-loss—until liquidation distance moves closer than your stop or funding fees erode multi-day swings. Checking your break-even win rate (<code>1 / (1 + R)</code>) before entering ensures you only take setups where expected payoff justifies execution fees, slippage, and overnight funding carry.</p>
+          <div class="disclosure-box nfa">
+            <strong>Not Financial Advice (NFA):</strong> This calculator is an educational math utility for risk planning and does not account for exchange-specific liquidation tiers, maker/taker fees, or slippage. Trading spot or leveraged derivatives carries substantial risk of loss.
+          </div>
         </article>
       </div>
 
@@ -367,6 +451,8 @@ Keep captions punchy under 18 characters per second for clean retention.</textar
       <span>&copy; <span id="year"></span> LensDev.tools — Free Browser-Based Calculators</span>
       <div class="footer-links">
         <a href="./best-ai-creator-stack.html">2026 Creator Stack</a>
+        <a href="./best-trading-hardware-stack.html">Trading &amp; Hardware Stack</a>
+        <a href="./disclosure.html">Affiliate Disclosure</a>
         <a href="./about.html">About</a>
         <a href="./privacy.html">Privacy Policy</a>
       </div>

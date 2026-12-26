@@ -1,10 +1,12 @@
-// Centralized Monetization, Affiliate & Site Configuration (100% Compliant Productivity & Creator SaaS)
-// Replace any `url` below with your personal PartnerStack / official affiliate referral link once approved.
+// Centralized Monetization, Affiliate & Site Configuration
+// Covers AI Creator, Developer Infrastructure, Active Trader & Self-Custody Hardware stacks.
+// Replace any pending `url` below (and the matching line in `_redirects`) once approved.
 window.SITE_CONFIG = {
   siteName: "LensDev.tools",
-  siteUrl: "https://camellialinfei.github.io/lensdev-tools/",
-  authorName: "torres Alex",
+  siteUrl: "https://lensdev-tools.pages.dev/",
+  authorName: "ForgeStack Lab Editorial",
   contactEmail: "camellialinfei@users.noreply.github.com",
+  siteDescription: "Fast, private, browser-based calculators for AI LLM costs, active trading position risk, SRT subtitle pacing, YouTube RPM, camera optics, and video bitrates.",
 
   // Optional Google AdSense (kept disabled until approved)
   adsense: {
@@ -15,10 +17,13 @@ window.SITE_CONFIG = {
     bottomSlot: "0000000002",
   },
 
-  // Compliant Global Creator & Developer SaaS Affiliates (No VPN/proxy/crypto-exchange/gambling)
+  // High-Commission Creator, Developer, Trading & Hardware Affiliates
   affiliates: [
     {
       id: "elevenlabs",
+      slug: "elevenlabs",
+      network: "PartnerStack",
+      status: "live",
       name: "ElevenLabs",
       category: "voice",
       badge: "22% Recurring",
@@ -29,7 +34,85 @@ window.SITE_CONFIG = {
       url: "https://try.elevenlabs.io/xzzg6pihqjon",
     },
     {
+      id: "tradingview",
+      slug: "tradingview",
+      network: "Direct",
+      status: "pending",
+      name: "TradingView",
+      category: "trading",
+      badge: "30% Recurring",
+      tagline: "Multi-exchange charting, Pine Script alerts, and market replay for disciplined execution.",
+      bestFor: "Charting, Alerts & Strategy Backtesting",
+      priceNote: "Free basic plan · Paid tiers available",
+      cta: "Explore TradingView →",
+      // TODO: Replace with approved TradingView Partner link (and update /go/tradingview in _redirects)
+      url: "https://www.tradingview.com/",
+    },
+    {
+      id: "ledger",
+      slug: "ledger",
+      network: "Direct",
+      status: "pending",
+      name: "Ledger",
+      category: "hardware",
+      badge: "10% Hardware",
+      tagline: "Secure Element cold storage wallets with Bluetooth mobile signing and Ledger Live management.",
+      bestFor: "Active Self-Custody & Long-Term Spot Storage",
+      priceNote: "Hardware devices from ~$79",
+      cta: "View Ledger Wallets →",
+      // TODO: Replace with approved Ledger Affiliate link (and update /go/ledger in _redirects)
+      url: "https://shop.ledger.com/",
+    },
+    {
+      id: "trezor",
+      slug: "trezor",
+      network: "Direct",
+      status: "pending",
+      name: "Trezor",
+      category: "hardware",
+      badge: "Open-Source Cold Wallet",
+      tagline: "Auditable open-source firmware hardware wallets designed for transparent cold storage.",
+      bestFor: "Open-Source Verification & BTC/ETH Vaults",
+      priceNote: "Hardware devices from ~$59",
+      cta: "View Trezor Devices →",
+      // TODO: Replace with approved Trezor Affiliate link (and update /go/trezor in _redirects)
+      url: "https://trezor.io/",
+    },
+    {
+      id: "heygen",
+      slug: "heygen",
+      network: "PartnerStack",
+      status: "pending",
+      name: "HeyGen",
+      category: "video",
+      badge: "20% Recurring",
+      tagline: "AI video translation, lip-sync dubbing, and presenter avatars for global explainers.",
+      bestFor: "Multilingual Video Localization & Tutorials",
+      priceNote: "Free trial · Creator plans available",
+      cta: "Try HeyGen →",
+      // TODO: Replace with approved HeyGen PartnerStack link (and update /go/heygen in _redirects)
+      url: "https://www.heygen.com/",
+    },
+    {
+      id: "runway",
+      slug: "runway",
+      network: "Direct",
+      status: "pending",
+      name: "Runway",
+      category: "video",
+      badge: "AI Video Studio",
+      tagline: "Generative video scenes, motion brush, and visual editing tools for high-retention B-roll.",
+      bestFor: "Cinematic B-Roll & Visual Explainers",
+      priceNote: "Free credits · Standard plans from $12/mo",
+      cta: "Explore Runway →",
+      // TODO: Replace with approved Runway Affiliate link (and update /go/runway in _redirects)
+      url: "https://runwayml.com/",
+    },
+    {
       id: "descript",
+      slug: "descript",
+      network: "Direct",
+      status: "pending",
       name: "Descript",
       category: "video",
       badge: "Creator Favorite",
@@ -37,23 +120,29 @@ window.SITE_CONFIG = {
       bestFor: "Talking-Head, Tutorials & Podcast Repurposing",
       priceNote: "Free tier · Hobbyist from $12/mo",
       cta: "Explore Descript →",
-      // TODO: Replace with your Descript Affiliate URL
+      // TODO: Replace with approved Descript Affiliate URL (and update /go/descript in _redirects)
       url: "https://www.descript.com/",
     },
     {
       id: "notion",
+      slug: "notion",
+      network: "PartnerStack",
+      status: "pending",
       name: "Notion",
       category: "productivity",
       badge: "Up to 50% Commission",
-      tagline: "All-in-one workspace for script calendars, SOPs, and multi-channel publishing.",
-      bestFor: "Solo Creators & Indie Dev Teams",
+      tagline: "All-in-one workspace for script calendars, trade journals, SOPs, and publishing.",
+      bestFor: "Solo Creators, Indie Devs & Trade Journaling",
       priceNote: "Free personal plan · Plus from $10/mo",
       cta: "Start with Notion →",
-      // TODO: Replace with your Notion PartnerStack Affiliate URL
+      // TODO: Replace with approved Notion PartnerStack link (and update /go/notion in _redirects)
       url: "https://www.notion.so/",
     },
     {
       id: "digitalocean",
+      slug: "digitalocean",
+      network: "Impact",
+      status: "pending",
       name: "DigitalOcean",
       category: "dev",
       badge: "Dev Infrastructure",
@@ -61,11 +150,29 @@ window.SITE_CONFIG = {
       bestFor: "Indie Hackers, Static Backends & Cron Workers",
       priceNote: "$200 free 60-day credit for new accounts",
       cta: "Claim Cloud Credit →",
-      // TODO: Replace with your DigitalOcean Referral URL
+      // TODO: Replace with approved DigitalOcean Referral URL (and update /go/digitalocean in _redirects)
       url: "https://www.digitalocean.com/",
     },
     {
+      id: "namecheap",
+      slug: "namecheap",
+      network: "Impact",
+      status: "pending",
+      name: "Namecheap",
+      category: "dev",
+      badge: "Domains & DNS",
+      tagline: "Affordable custom domains, free domain privacy, and simple DNS setup for creator sites.",
+      bestFor: "Landing Pages, Brand Domains & Side Projects",
+      priceNote: "Domains from ~$10/yr with WHOIS privacy",
+      cta: "Check Domains →",
+      // TODO: Replace with approved Namecheap Impact link (and update /go/namecheap in _redirects)
+      url: "https://www.namecheap.com/",
+    },
+    {
       id: "kling",
+      slug: "kling",
+      network: "Direct",
+      status: "pending",
       name: "Kling AI (Global)",
       category: "video",
       badge: "AI Video Gen",
@@ -73,7 +180,7 @@ window.SITE_CONFIG = {
       bestFor: "Cinematic B-Roll & Visual Storytelling",
       priceNote: "Daily free credits · Pro plans available",
       cta: "Try Kling AI →",
-      // TODO: Replace with your Kling Global Affiliate URL
+      // TODO: Replace with approved Kling Global Affiliate URL (and update /go/kling in _redirects)
       url: "https://klingai.com/",
     },
   ],
@@ -101,4 +208,22 @@ window.SITE_CONFIG = {
       featured: false,
     },
   ],
+};
+
+// Use Cloudflare Pages native /go/<slug> 302 routes in production custom domains / pages.dev.
+// Fall back to direct URLs on local file://, localhost/127.0.0.1, and GitHub Pages (*.github.io).
+window.resolveAffiliateUrl = function resolveAffiliateUrl(item) {
+  if (!item) return "#";
+  try {
+    const host = (window.location && window.location.hostname) || "";
+    const isLocalOrGhPages =
+      !host ||
+      host === "localhost" ||
+      host === "127.0.0.1" ||
+      host.endsWith(".github.io");
+    if (!isLocalOrGhPages && item.slug) {
+      return `/go/${item.slug}`;
+    }
+  } catch (_) {}
+  return item.url || "#";
 };
