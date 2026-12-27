@@ -3,9 +3,9 @@
 # matching line below (and optionally update config.js status/url) and push to deploy.
 # Every card & comparison table on Cloudflare Pages routes automatically via /go/<slug>.
 
-/go/elevenlabs   https://try.elevenlabs.io/xzzg6pihqjon  302
-/go/tradingview  https://www.tradingview.com/            302
-/go/ledger       https://shop.ledger.com/                302
+/go/elevenlabs   https://try.elevenlabs.io/xzzg6pihqjon        302
+/go/tradingview  https://www.tradingview.com/?aff_id=1178542  302
+/go/ledger       https://shop.ledger.com/?r=6c8c32ddabb4      302
 /go/trezor       https://trezor.io/                      302
 /go/heygen       https://www.heygen.com/                 302
 /go/runway       https://runwayml.com/                   302

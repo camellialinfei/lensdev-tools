@@ -37,7 +37,7 @@ window.SITE_CONFIG = {
       id: "tradingview",
       slug: "tradingview",
       network: "Direct",
-      status: "pending",
+      status: "live",
       name: "TradingView",
       category: "trading",
       badge: "30% Recurring",
@@ -45,14 +45,13 @@ window.SITE_CONFIG = {
       bestFor: "Charting, Alerts & Strategy Backtesting",
       priceNote: "Free basic plan · Paid tiers available",
       cta: "Explore TradingView →",
-      // TODO: Replace with approved TradingView Partner link (and update /go/tradingview in _redirects)
-      url: "https://www.tradingview.com/",
+      url: "https://www.tradingview.com/?aff_id=1178542",
     },
     {
       id: "ledger",
       slug: "ledger",
       network: "Direct",
-      status: "pending",
+      status: "live",
       name: "Ledger",
       category: "hardware",
       badge: "10% Hardware",
@@ -60,8 +59,7 @@ window.SITE_CONFIG = {
       bestFor: "Active Self-Custody & Long-Term Spot Storage",
       priceNote: "Hardware devices from ~$79",
       cta: "View Ledger Wallets →",
-      // TODO: Replace with approved Ledger Affiliate link (and update /go/ledger in _redirects)
-      url: "https://shop.ledger.com/",
+      url: "https://shop.ledger.com/?r=6c8c32ddabb4",
     },
     {
       id: "trezor",

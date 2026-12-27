@@ -15,10 +15,10 @@
 | 顺序 | 品牌 / 联盟平台 | 所属网络 | 官方申请入口 | 佣金模型（常见公开档位，以审核页实时条款为准） | Cookie 窗口 | 常见收款方式 | 当前状态 |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **1** | **ElevenLabs** | PartnerStack | `https://elevenlabs.io/affiliates` | **22% Recurring**（首 12 个月或按最新条款） | 90 天（以条款为准） | PayPal / Stripe / 海外美元账户 | **LIVE（已过审）**<br>`https://try.elevenlabs.io/xzzg6pihqjon` |
-| **2** | **TradingView** | Direct Partner | `https://www.tradingview.com/partner-program/` | **30% Recurring**（付费订阅循环分佣） | 90 天（以条款为准） | PayPal / 国际电汇 / 平台结汇 | 待申请（`/go/tradingview`） |
-| **3** | **Ledger** | Direct Affiliate | `https://affiliates.ledger.com/` | **10% Hardware**（按硬件钱包净销售额） | 以官方条款为准 | 银行电汇 / BTC 等（以条款为准） | 待申请（`/go/ledger`） |
-| **4** | **Trezor** | Direct Affiliate | `https://trezor.io/affiliate-program` | **硬件销售百分比分佣**（约 12%–15%，以条款为准） | 以官方条款为准 | BTC / 银行电汇（以条款为准） | 待申请（`/go/trezor`） |
-| **5** | **PartnerStack（Notion / HeyGen）** | PartnerStack | `https://partnerstack.com/`（后台搜 **Notion**、**HeyGen**） | • Notion：**Up to 50%**（首年按规则）<br>• HeyGen：**20% Recurring** | 30–90 天（按项目） | PayPal / Stripe / 海外美元银行 | 待申请（`/go/notion`、`/go/heygen`） |
+| **2** | **TradingView** | Direct Partner | `https://www.tradingview.com/partner-program/` | **30% Recurring**（付费订阅循环分佣） | 90 天（以条款为准） | PayPal / 国际电汇 / 平台结汇 | **LIVE（已开通）**<br>`https://www.tradingview.com/?aff_id=1178542` |
+| **3** | **Ledger** | Direct Affiliate | `https://affiliate.ledger.com/` | **10% Hardware**（按硬件钱包净销售额，满 50€+2单验证提现） | 以官方条款为准 | 银行电汇 / BTC 等（以条款为准） | **LIVE（已开通追踪）**<br>`https://shop.ledger.com/?r=6c8c32ddabb4` |
+| **4** | **Trezor** | Direct Affiliate | `https://affiliate.trezor.io/signup` | **硬件销售百分比分佣**（约 12%–15%，以条款为准） | 以官方条款为准 | BTC / 银行电汇（以条款为准） | 暂被拒（2026-12-26 提示 `Account rejected`，待稳定自然流量/自定义域名后再复审） |
+| **5** | **PartnerStack（Notion / HeyGen）** | PartnerStack | `https://dash.partnerstack.com/`（后台核验） | • Notion：**Up to 50%**（当前官方暂停收新）<br>• HeyGen：**20% Recurring**（不在 PartnerStack，需走官方独立入口） | 30–90 天（按项目） | PayPal / Stripe / 海外美元银行 | Notion：官方暂停收新；<br>HeyGen：不在 PartnerStack，需走官方独立入口 |
 | **6** | **Impact.com（Namecheap / VPS）** | Impact | `https://impact.com/`（后台搜 **Namecheap**、**DigitalOcean** 等） | • Namecheap：域名/主机首单比例分佣<br>• VPS/SaaS：首单固定额或循环分佣 | 30–60 天（按项目） | ACH / 电汇 / PayPal | 待申请（`/go/namecheap`、`/go/digitalocean`） |
 | **7** | **Descript** | Direct / Partner | `https://www.descript.com/affiliate` | **15%–25% Recurring**（以官方当前计划为准） | 以官方条款为准 | PayPal / 银行转账 | 待申请（`/go/descript`） |
 | **8** | **DigitalOcean** | Impact / Referral | `https://www.digitalocean.com/referral-program` | 推荐新开发者拿信用额度或 Impact 现金分佣（商用高佣走 Impact） | 30–60 天 | 平台额度或 ACH/PayPal | 待申请（`/go/digitalocean`） |
