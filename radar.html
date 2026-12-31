@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Crypto OI Top-5 &amp; Polymarket Endgame Radar — LensDev.tools</title>
+  <meta name="description" content="Real-time perpetual futures Open Interest Top-5, funding rate anomalies, and strict Polymarket v3.1 low-fee endgame discount scanner powered by Cloudflare Workers." />
+  <link rel="canonical" href="https://lensdev-tools.pages.dev/radar.html" />
+  <meta property="og:title" content="Live Crypto OI Top-5 &amp; Polymarket Endgame Radar — LensDev.tools" />
+  <meta property="og:description" content="Track perpetual futures Open Interest concentration, funding rates, and low-fee Polymarket endgame yield spreads alongside a free trade risk calculator." />
+  <meta property="og:url" content="https://lensdev-tools.pages.dev/radar.html" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .radar-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .bias-bull { color: #15803d; font-weight: 700; }
+    .bias-bear { color: #b91c1c; font-weight: 700; }
+    .bias-neutral { color: #475569; font-weight: 700; }
+    .locked-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      background: #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .poly-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .poly-card.unlocked {
+      border-color: #93c5fd;
+      background: linear-gradient(135deg, #f8fbff 0%, #eff6ff 100%);
+    }
+    .poly-card.masked {
+      background: var(--surface-2);
+    }
+    .poly-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 13px;
+    }
+    .poly-metrics > div {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .poly-metrics span { display: block; font-size: 11px; color: var(--muted); }
+    .poly-metrics strong { font-size: 14px; font-variant-numeric: tabular-nums; }
+    .btn-sm {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .btn-sm:hover { background: #e2e8f0; }
+    .btn-sm.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-sm.primary:hover { background: #1d4ed8; }
+    .radar-error {
+      padding: 14px;
+      border-radius: 8px;
+      background: #fee2e2;
+      border: 1px solid #ef4444;
+      color: #991b1b;
+      font-size: 13.5px;
+    }
+    .gumroad-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .radar-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      font-size: 13px;
+      color: #1e3a8a;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark">LD</span>
+        <div>
+          <strong>LensDev.tools</strong>
+          <span class="brand-sub">Live Crypto OI &amp; Polymarket Radar</span>
+        </div>
+      </a>
+      <nav class="tabs">
+        <a href="./index.html#trade" class="nav-link-pill">Trade Risk Calculator</a>
+        <a href="./best-trading-hardware-stack.html" class="nav-link-pill">Trading &amp; Security Stack ↗</a>
+        <a href="./podcast.html" class="nav-link-pill">Ledger Noir Podcast ↗</a>
+        <a href="./best-ai-creator-stack.html" class="nav-link-pill">Creator Stack ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding:28px 20px 56px;">
+    <section class="card seo-article">
+      <div class="badge-row">
+        <span class="promo-badge" style="margin:0;">LIVE EDGE FEED · AUTO-REFRESHED</span>
+        <span class="status-live">CLOUDFLARE WORKERS</span>
+      </div>
+      <h1 style="margin:8px 0 6px;">Live Perpetual OI Top-5 &amp; Polymarket Endgame Radar</h1>
+      <p style="margin:0;">Automated public market data preview: USDT perpetual Open Interest concentration (Gate / OKX / Binance fallback) paired with strict Polymarket v3.1 low-fee endgame discount scanning (≤21d, ≤1% fee tier, net yield ≥1.0% after estimated fees and spread).</p>
+      <div class="radar-meta">
+        <span id="radar-status">Loading live snapshot from edge worker…</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button type="button" id="radar-refresh-btn" class="btn-secondary">↻ Refresh Live Data</button>
+          <a href="./index.html#trade" class="btn-primary">Open Risk Calculator →</a>
+        </div>
+      </div>
+      <div class="disclosure-box nfa">
+        <strong>Not Financial Advice (NFA):</strong> Strictly automated public market data for research and risk planning. Check exchange rules, funding rates, liquidation distance, and prediction-market resolution criteria before taking any action.
+      </div>
+    </section>
+
+    <div id="radar-error-box" class="radar-error hidden" style="margin-top:16px;"></div>
+
+    <!-- Section 1: Perpetual Futures Open Interest Top-5 -->
+    <section class="card" style="margin-top:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
+        <h2 style="margin:0; font-size:18px;">1. Perpetual Futures Open Interest Top-5 &amp; Funding Radar</h2>
+        <span id="oi-meta-tag" class="aff-meta">Source: loading…</span>
+      </div>
+      <div class="table-wrap" style="margin-top:12px;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Pair</th>
+              <th>Price</th>
+              <th>24h</th>
+              <th>Open Interest</th>
+              <th>Funding</th>
+              <th>Bias / R:R</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="oi-tbody">
+            <tr><td colspan="8" style="color:#64748b;">Fetching live perpetual futures snapshot…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="radar-note">
+        <strong>Full Top-10 &amp; Exact Levels:</strong> The public preview shows the Top-5 contracts, bias, and R:R ratio only. Full Top-10 coverage plus exact Entry Zone, TP1, TP2, and Stop-Loss alerts every 20 minutes are served by our <strong>VIP Signal Radar</strong> and <strong>RapidAPI JSON endpoint</strong> (<code>/api/v1/oi-radar</code>).
+      </div>
+    </section>
+
+    <!-- Section 2: Polymarket v3.1 Low-Fee Endgame Discount Scanner -->
+    <section class="card" style="margin-top:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
+        <h2 style="margin:0; font-size:18px;">2. Polymarket v3.1 Low-Fee Endgame Discount Scanner</h2>
+        <span id="poly-meta-tag" class="aff-meta">Scanning active markets…</span>
+      </div>
+      <div id="poly-grid" class="aff-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-top:14px;">
+        <div class="poly-card"><span class="aff-meta">Fetching live Polymarket endgame candidates…</span></div>
+      </div>
+      <div class="radar-note">
+        <strong>Filter Rules (v3.1):</strong> Excludes 5% fee markets (sports/esports/short-term crypto), keeps ≤21 days remaining, ≤1% fee tier, 24h volume ≥ $15k, liquidity ≥ $5k, spread ≤ 0.015, and estimated net yield ≥ 1.0% after fees &amp; spread. Candidate #1 is unlocked free; #2–#3 full market links stay reserved for VIP Signal Radar &amp; RapidAPI subscribers.
+      </div>
+    </section>
+
+    <!-- Section 3: Monetization Funnel -->
+    <section class="card" style="margin-top:20px;">
+      <h2 style="margin:0; font-size:18px;">3. Recommended Charting, Cold Storage &amp; Creator Stack</h2>
+      <p class="aff-desc" style="margin-top:4px;">Tools we rely on for charting alerts, hardware self-custody, and automated voice/media production.</p>
+      <div id="aff-slot-radar" class="aff-grid"></div>
+      <div style="margin-top:14px;">
+        <h3 style="margin:0 0 4px; font-size:15.5px;">Self-Hosted Creator Kits &amp; Playbooks</h3>
+        <div id="gumroad-slot-radar" class="gumroad-grid"></div>
+      </div>
+      <div class="disclosure-bar" style="margin-top:16px;">
+        <strong>Affiliate Disclosure:</strong> Outbound tool links marked <code>sponsored</code> may earn us a referral commission at no extra cost to you. See our full <a href="./disclosure.html">FTC Affiliate Disclosure</a>.
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="year">2026</span> LensDev.tools — ForgeStack Lab Editorial</span>
+      <div class="footer-links">
+        <a href="./index.html">Calculators</a>
+        <a href="./radar.html">Live OI &amp; Poly Radar</a>
+        <a href="./best-ai-creator-stack.html">2026 Creator Stack</a>
+        <a href="./best-trading-hardware-stack.html">Trading &amp; Hardware Stack</a>
+        <a href="./podcast.html">Ledger Noir Podcast</a>
+        <a href="./disclosure.html">Affiliate Disclosure</a>
+        <a href="./about.html">About</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script>
+    (() => {
+      const API_URL = "https://crypto-signal-vip-worker.patake2020.workers.dev/api/public/preview";
+      const CFG = window.SITE_CONFIG || {};
+      const $ = (id) => document.getElementById(id);
+
+      if ($("year")) $("year").textContent = String(new Date().getFullYear());
+
+      function esc(val) {
+        return String(val ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function safeHttpsUrl(raw) {
+        try {
+          const u = new URL(String(raw || ""));
+          return u.protocol === "https:" ? u.toString() : "";
+        } catch (_) {
+          return "";
+        }
+      }
+
+      function fmtPrice(p) {
+        const n = Number(p);
+        if (!Number.isFinite(n)) return "—";
+        if (n >= 1000) return `$${n.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+        if (n >= 1) return `$${n.toFixed(n >= 100 ? 2 : 4)}`;
+        return `$${n.toFixed(6)}`;
+      }
+
+      function resolveUrlById(id) {
+        if (!Array.isArray(CFG.affiliates)) return "#";
+        const item = CFG.affiliates.find((a) => a.id === id);
+        if (!item) return "#";
+        return window.resolveAffiliateUrl ? window.resolveAffiliateUrl(item) : item.url;
+      }
+
+      function renderMonetization() {
+        const affSlot = $("aff-slot-radar");
+        if (affSlot && Array.isArray(CFG.affiliates)) {
+          const picks = ["tradingview", "ledger", "elevenlabs"]
+            .map((id) => CFG.affiliates.find((a) => a.id === id))
+            .filter(Boolean);
+          affSlot.innerHTML = picks.map((a) => `
+            <div class="aff-item">
+              <div>
+                <div class="aff-item-head">
+                  <strong>${esc(a.name)}</strong>
+                  <span class="aff-tag">${esc(a.badge)}</span>
+                </div>
+                <p class="aff-desc" style="margin-top:6px;">${esc(a.tagline)}</p>
+                <div class="aff-meta" style="margin-top:6px;">${esc(a.priceNote)}</div>
+              </div>
+              <a class="btn-secondary" href="${esc(resolveUrlById(a.id))}" target="_blank" rel="noopener noreferrer sponsored">${esc(a.cta)}</a>
+            </div>
+          `).join("");
+        }
+
+        const gumSlot = $("gumroad-slot-radar");
+        if (gumSlot && Array.isArray(CFG.gumroadProducts)) {
+          gumSlot.innerHTML = CFG.gumroadProducts.map((p) => `
+            <div class="card promo-card" style="margin:0; padding:16px;">
+              <span class="promo-badge">${esc(p.badge)}</span>
+              <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
+                <strong style="font-size:15.5px;">${esc(p.name)}</strong>
+                <span class="promo-price" style="font-size:18px;">${esc(p.price)}</span>
+              </div>
+              <p class="aff-desc" style="margin:8px 0 12px;">${esc(p.summary)}</p>
+              <a class="${p.featured ? "btn-primary" : "btn-secondary"}" href="${esc(safeHttpsUrl(p.url) || "#")}" target="_blank" rel="noopener noreferrer">${esc(p.cta)}</a>
+            </div>
+          `).join("");
+        }
+      }
+
+      function renderOi(oi) {
+        const tbody = $("oi-tbody");
+        const meta = $("oi-meta-tag");
+        if (meta) {
+          meta.textContent = oi && oi.source
+            ? `Source: ${oi.source} · Showing Top ${Array.isArray(oi.items) ? oi.items.length : 0}`
+            : "Source unavailable";
+        }
+        if (!tbody) return;
+        const items = Array.isArray(oi && oi.items) ? oi.items : [];
+        if (!items.length) {
+          tbody.innerHTML = '<tr><td colspan="8" style="color:#64748b;">No OI snapshot available right now. Try refreshing shortly.</td></tr>';
+          return;
+        }
+        const tvHref = resolveUrlById("tradingview");
+        tbody.innerHTML = items.map((item) => {
+          const chg = Number(item.chg_24h_pct || 0);
+          const fund = Number(item.funding_rate_pct || 0);
+          const chgStr = `${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%`;
+          const fundStr = `${fund >= 0 ? "+" : ""}${fund.toFixed(4)}%`;
+          const stance = String(item.stance || "NEUTRAL").toUpperCase();
+          const biasClass = stance === "BULLISH" ? "bias-bull" : stance === "BEARISH" ? "bias-bear" : "bias-neutral";
+          const side = stance === "BEARISH" ? "short" : "long";
+          const rrText = item.rr != null ? `1:${esc(item.rr)}` : "—";
+          const calcUrl = `./index.html?entry=${encodeURIComponent(String(item.price || ""))}&side=${encodeURIComponent(side)}&funding=${encodeURIComponent(String(item.funding_rate_pct ?? ""))}#trade`;
+          return `
+            <tr>
+              <td><strong>#${esc(item.oi_rank)}</strong></td>
+              <td><strong>${esc(item.symbol)}</strong></td>
+              <td>${esc(fmtPrice(item.price))}</td>
+              <td class="${chg >= 0 ? "ok-pill" : "danger-pill"}">${esc(chgStr)}</td>
+              <td><strong>${esc(item.oi_usd_fmt)}</strong></td>
+              <td><code>${esc(fundStr)}</code></td>
+              <td><span class="${biasClass}">${esc(stance)}</span> <span class="aff-meta">(${rrText})</span></td>
+              <td>
+                <div style="display:flex; gap:6px; flex-wrap:nowrap;">
+                  <a class="btn-sm primary" href="${esc(calcUrl)}">Size Risk →</a>
+                  <a class="btn-sm" href="${esc(tvHref)}" target="_blank" rel="noopener noreferrer sponsored">Chart ↗</a>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function renderPoly(poly) {
+        const grid = $("poly-grid");
+        const meta = $("poly-meta-tag");
+        if (meta) {
+          const scanned = poly && poly.scanned_markets ? poly.scanned_markets : 0;
+          const matched = poly && poly.count ? poly.count : 0;
+          meta.textContent = `Scanned ${scanned} markets · ${matched} matched v3.1 filters`;
+        }
+        if (!grid) return;
+        const list = Array.isArray(poly && poly.candidates) ? poly.candidates : [];
+        if (!list.length) {
+          grid.innerHTML = '<div class="poly-card"><span class="aff-meta">Zero markets currently clear all v3.1 strict liquidity, fee, and net-yield filters. Check back shortly.</span></div>';
+          return;
+        }
+        grid.innerHTML = list.map((c, idx) => {
+          const netYield = Number(c.net_yield_pct || 0);
+          const apy = Number(c.est_apy_pct || 0);
+          const vol = Number(c.vol24 || 0).toLocaleString();
+          const liq = Number(c.liq || 0).toLocaleString();
+          if (!c.locked) {
+            const mktUrl = safeHttpsUrl(c.url);
+            return `
+              <div class="poly-card unlocked">
+                <div>
+                  <div class="badge-row" style="justify-content:space-between;">
+                    <span class="promo-badge" style="margin:0;">#${idx + 1} UNLOCKED · ${esc(c.category || "market")}</span>
+                    <span class="status-live">NET +${esc(netYield.toFixed(2))}%</span>
+                  </div>
+                  <h3 style="margin:10px 0 10px; font-size:15.5px; line-height:1.35;">${esc(c.question || "Active market candidate")}</h3>
+                  <div class="poly-metrics">
+                    <div><span>Bid / Ask (Spread)</span><strong>${esc(c.bid)} / ${esc(c.ask)} (${esc(c.spread_pct)}%)</strong></div>
+                    <div><span>Net Yield / Est. APY</span><strong>+${esc(netYield.toFixed(2))}% / ${esc(apy.toFixed(0))}%</strong></div>
+                    <div><span>Time Left (End Date)</span><strong>${esc(c.days_left)}d · ${esc(c.end_date || "—")}</strong></div>
+                    <div><span>24h Vol / Liquidity</span><strong>$${esc(vol)} / $${esc(liq)}</strong></div>
+                  </div>
+                </div>
+                <div class="action-row" style="margin-top:8px;">
+                  ${mktUrl ? `<a class="btn-primary" href="${esc(mktUrl)}" target="_blank" rel="noopener noreferrer">Open on Polymarket ↗</a>` : ""}
+                  <a class="btn-secondary" href="./index.html#trade">Plan Risk →</a>
+                </div>
+              </div>
+            `;
+          }
+          return `
+            <div class="poly-card masked">
+              <div>
+                <div class="badge-row" style="justify-content:space-between;">
+                  <span class="locked-pill">#${idx + 1} VIP LOCKED · ${esc(c.category || "filtered")}</span>
+                  <span class="ok-pill">+${esc(netYield.toFixed(2))}%</span>
+                </div>
+                <h3 style="margin:10px 0 6px; font-size:15px; color:#334155;">Market question &amp; link reserved for VIP / RapidAPI</h3>
+                <p class="aff-desc" style="margin-bottom:10px;">Verified low-fee endgame candidate clearing strict volume, liquidity, and spread gates.</p>
+                <div class="poly-metrics">
+                  <div><span>Net Yield / Est. APY</span><strong>+${esc(netYield.toFixed(2))}% / ${esc(apy.toFixed(0))}%</strong></div>
+                  <div><span>Days Remaining</span><strong>${esc(c.days_left)}d</strong></div>
+                  <div><span>24h Volume</span><strong>$${esc(vol)}</strong></div>
+                  <div><span>Liquidity</span><strong>$${esc(liq)}</strong></div>
+                </div>
+              </div>
+              <div class="aff-meta" style="margin-top:8px;">Exact market URL available in VIP Signal Radar &amp; RapidAPI.</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      async function loadPreview() {
+        const statusEl = $("radar-status");
+        const errBox = $("radar-error-box");
+        const btn = $("radar-refresh-btn");
+        if (btn) btn.disabled = true;
+        if (errBox) {
+          errBox.classList.add("hidden");
+          errBox.textContent = "";
+        }
+        if (statusEl) statusEl.textContent = "Fetching live edge snapshot…";
+
+        try {
+          const res = await fetch(API_URL, { headers: { Accept: "application/json" } });
+          if (!res.ok) throw new Error(`Edge feed returned HTTP ${res.status}`);
+          const data = await res.json();
+          if (!data || !data.ok) throw new Error("Upstream feeds temporarily unavailable");
+          renderOi(data.oi);
+          renderPoly(data.polymarket);
+          const ts = data.updated_at ? new Date(data.updated_at).toLocaleString() : "just now";
+          if (statusEl) statusEl.textContent = `Updated: ${ts} (edge cached ~120s)`;
+        } catch (err) {
+          if (errBox) {
+            errBox.textContent = `Could not load live radar data: ${err && err.message ? err.message : "Network error"}. Click Refresh Live Data to retry.`;
+            errBox.classList.remove("hidden");
+          }
+          if (statusEl) statusEl.textContent = "Snapshot unavailable — retry below";
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      }
+
+      if ($("radar-refresh-btn")) {
+        $("radar-refresh-btn").addEventListener("click", loadPreview);
+      }
+
+      renderMonetization();
+      loadPreview();
+    })();
+  </script>
+</body>
+</html>

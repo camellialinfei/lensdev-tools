@@ -458,6 +458,37 @@
   renderAffiliates("aff-slot-trade", ["trading", "hardware"]);
   renderAffiliates("aff-slot-srt", ["voice", "video"]);
   renderAffiliates("aff-slot-rpm", ["voice", "video", "productivity"]);
+  // Apply optional query-string prefills for Trade Risk Calculator (?entry=&side=&funding=)
+  function applyTradeQueryParams() {
+    try {
+      const qs = new URLSearchParams(window.location.search || "");
+      const rawEntry = qs.get("entry");
+      const entry = rawEntry !== null ? parseFloat(rawEntry) : NaN;
+      if (!Number.isFinite(entry) || entry <= 0) return;
+
+      const sideParam = String(qs.get("side") || "").toLowerCase();
+      const side = sideParam === "short" ? "short" : "long";
+      if ($("trade-side")) $("trade-side").value = side;
+      if ($("trade-entry")) $("trade-entry").value = String(entry);
+
+      const roundSmart = (v) => Number(v.toPrecision(6));
+      if (side === "short") {
+        if ($("trade-stop")) $("trade-stop").value = String(roundSmart(entry * 1.02));
+        if ($("trade-target")) $("trade-target").value = String(roundSmart(entry * 0.96));
+      } else {
+        if ($("trade-stop")) $("trade-stop").value = String(roundSmart(entry * 0.98));
+        if ($("trade-target")) $("trade-target").value = String(roundSmart(entry * 1.04));
+      }
+
+      const rawFunding = qs.get("funding");
+      const funding = rawFunding !== null ? parseFloat(rawFunding) : NaN;
+      if (Number.isFinite(funding) && $("trade-funding")) {
+        $("trade-funding").value = String(funding);
+      }
+    } catch (_) {}
+  }
+
+  applyTradeQueryParams();
   calcAi();
   calcTrade();
   calcSrt();
