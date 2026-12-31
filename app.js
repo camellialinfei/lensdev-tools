@@ -46,7 +46,10 @@
   function renderAffiliates(containerId, categories) {
     const el = $(containerId);
     if (!el || !Array.isArray(CFG.affiliates)) return;
-    const list = CFG.affiliates.filter((item) => !categories || categories.includes(item.category));
+    const list = CFG.affiliates
+      .filter((item) => !categories || categories.includes(item.category))
+      .slice()
+      .sort((a, b) => (a.status === "live" ? 0 : 1) - (b.status === "live" ? 0 : 1));
     el.innerHTML = list.map((a) => `
       <div class="aff-item">
         <div>
@@ -66,6 +69,18 @@
     const slot = $("sidebar-gumroad-slot");
     if (!slot || !Array.isArray(CFG.gumroadProducts) || !CFG.gumroadProducts.length) return;
     const featured = CFG.gumroadProducts.find((p) => p.featured) || CFG.gumroadProducts[0];
+    const miniIds = ["ai-dev-creator-toolkit", "ledger-noir-book", "crypto-research-journal"];
+    const extras = miniIds
+      .map((id) => CFG.gumroadProducts.find((p) => p.id === id))
+      .filter(Boolean);
+    const extrasHtml = extras.length
+      ? `<div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
+          <div style="font-size:11px; font-weight:700; letter-spacing:0.04em; color:var(--muted); margin-bottom:6px;">MORE FREE &amp; $9 PLAYBOOKS</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            ${extras.map((p) => `<a href="${p.url}" target="_blank" rel="noopener noreferrer" style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12.5px; color:var(--text); text-decoration:none; padding:5px 8px; border-radius:6px; background:var(--surface-2); border:1px solid var(--border);"><span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${p.name}</span><strong style="white-space:nowrap; color:var(--accent);">${p.price}</strong></a>`).join("")}
+          </div>
+        </div>`
+      : "";
     slot.innerHTML = `
       <span class="promo-badge">${featured.badge}</span>
       <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
@@ -74,6 +89,7 @@
       </div>
       <p style="font-size:13.5px; color:#334155; margin:8px 0 12px;">${featured.summary}</p>
       <a class="btn-primary" style="width:100%; text-align:center;" href="${featured.url}" target="_blank" rel="noopener noreferrer">${featured.cta}</a>
+      ${extrasHtml}
     `;
   }
 
