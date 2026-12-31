@@ -196,6 +196,16 @@ window.SITE_CONFIG = {
       featured: true,
     },
     {
+      id: "ledger-noir-book",
+      name: "Ledger Noir: 12 Financial Collapses & Risk Lessons",
+      price: "$9",
+      badge: "EBOOK · EPUB + PDF",
+      summary: "23,099-word DRM-free companion book (EPUB 3 + 6×9 PDF) dissecting 12 market blowups from LTCM (1998) to SVB (2023) plus Chapter 12 survival checklists.",
+      cta: "Get Companion Book →",
+      url: "https://patake.gumroad.com/l/ledger-noir-book",
+      featured: false,
+    },
+    {
       id: "yt-blueprint",
       name: "YouTube & Shorts Creator Blueprint (2026)",
       price: "$7",
